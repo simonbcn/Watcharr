@@ -73,6 +73,11 @@
 	let mouseOverPoster = $state(false);
 	// If the image is loaded or failed. -1 = fail, 0 = false, 1 = true
 	let posterImgLoaded = $state(0);
+	// Set when the locally cached poster failed to load, so we fall back to
+	// loading it from TMDB. The local file can be missing if its download
+	// failed, or if the stored poster differs from the one TMDB returns now
+	// (eg after changing the metadata language).
+	let localPosterFailed = $state(false);
 
 	let containerEl: HTMLDivElement | undefined = $state();
 	let bhCanvas: HTMLCanvasElement | undefined = $state();
@@ -128,10 +133,11 @@
 			media.type == MediaTypeE.tmdbMovie ||
 			media.type == MediaTypeE.tmdbShow
 		) {
-			if (watched) {
+			if (watched && !localPosterFailed) {
 				// For now, if the content is on watched list, we can assume we have a local
 				// cached image. Could be improved, since we could have a cached image for
 				// show not on someone elses watched list.
+				// If it turns out to be missing, `localPosterFailed` sends us to TMDB.
 				return `${baseURL}/img${media.extPosterPath}`;
 			} else {
 				return `https://image.tmdb.org/t/p/w500${media.extPosterPath}`;
@@ -349,6 +355,17 @@
 					posterImgLoaded = 1;
 				}}
 				onerror={() => {
+					if (
+						watched &&
+						!localPosterFailed &&
+						!media.poster?.path &&
+						(media.type == MediaTypeE.tmdbMovie ||
+							media.type == MediaTypeE.tmdbShow)
+					) {
+						// Local copy missing, retry from TMDB.
+						localPosterFailed = true;
+						return;
+					}
 					posterImgLoaded = -1;
 				}}
 			/>
