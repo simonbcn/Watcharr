@@ -323,5 +323,7 @@ func Get() (*ServerConfig, error) {
 	// Single user fork: signing up with Watcharr credentials is always
 	// off (the first user is still created by the setup flow).
 	cfg.SIGNUP_ENABLED = false
+	// Trusted header authentication is never loaded either.
+	cfg.HEADER_AUTH = TrustedHeaderAuthSetting{}
 	return cfg, nil
 }

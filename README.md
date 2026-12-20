@@ -20,7 +20,7 @@ Added on top of v4.5.0:
 
 Switched off or hidden:
 
-- Game support and the Sonarr/Radarr integration: their settings are gone from the server settings page and their configuration is never loaded.
+- Game support, the Sonarr/Radarr integration and trusted header authentication: their settings are gone from the server settings page and their configuration is never loaded.
 - The multi-user parts of the interface (user management, sharing and following lists, user search, privacy settings). Signing up is always off; the first user is still created by the setup flow.
 
 The code behind what is switched off is left in place.

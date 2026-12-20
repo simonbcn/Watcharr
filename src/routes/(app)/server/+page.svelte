@@ -12,13 +12,11 @@
 	import Stat from "@/lib/stats/Stat.svelte";
 	import LanguageDropDown from "@/lib/LanguageDropDown.svelte";
 	import TaskScheduleModal from "./modals/TaskScheduleModal.svelte";
-	import TrustedHeaderAuthModal from "./modals/TrustedHeaderAuthModal.svelte";
 	import { resolve } from "$app/paths";
 
 	let serverConfig: ServerConfig | undefined = $state();
 	let jellyfinOrEmby = $derived(serverConfig?.USE_EMBY ? "Emby" : "Jellyfin");
 	let taskScheduleModalOpen = $state(false);
-	let headerSSOModalOpen = $state(false);
 	// Disabled vars for disabling inputs until api request completes
 	let debugDisabled = $state(false);
 	let jfDisabled = $state(false);
@@ -308,20 +306,6 @@
 					{#if taskScheduleModalOpen}
 						<TaskScheduleModal onClose={() => (taskScheduleModalOpen = false)}
 						></TaskScheduleModal>
-					{/if}
-					<Setting>
-						<SettingButton
-							title="Trusted Header Authentication"
-							desc="Configure trusted header single sign-on."
-							icon="arrow"
-							onClick={() => {
-								headerSSOModalOpen = true;
-							}}
-						/>
-					</Setting>
-					{#if headerSSOModalOpen}
-						<TrustedHeaderAuthModal onClose={() => (headerSSOModalOpen = false)}
-						></TrustedHeaderAuthModal>
 					{/if}
 				{/if}
 			{:catch err}

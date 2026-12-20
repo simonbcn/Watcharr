@@ -38,15 +38,10 @@ func (s *TrustedHeaderService) TrustedHeaderAuthIsEnabled() bool {
 	return s.cfg.HEADER_AUTH.Enabled && s.cfg.HEADER_AUTH.HeaderName != ""
 }
 
+// Trusted header authentication is disabled in this fork (see
+// `config.Get`), so its settings can't be saved.
 func (s *TrustedHeaderService) SetTrustedHeaderAuthSetting(has config.TrustedHeaderAuthSetting) error {
-	slog.Debug("setTrustedHeaderAuthSetting: Attempting to update to new provided value", "new_value", has)
-	s.cfg.HEADER_AUTH = has
-	err := s.cfg.Write()
-	if err != nil {
-		slog.Error("setTrustedHeaderAuthSetting: Failed to write updated config!", "error", err)
-		return errors.New("failed to write config")
-	}
-	return nil
+	return errors.New("trusted header authentication is disabled")
 }
 
 // Gets proxy logout details.
