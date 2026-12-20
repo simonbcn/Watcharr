@@ -17,7 +17,6 @@
 	import Stats from "@/lib/stats/Stats.svelte";
 	import Error from "@/lib/Error.svelte";
 	import Stat from "@/lib/stats/Stat.svelte";
-	import TwitchModal from "./modals/TwitchModal.svelte";
 	import RegionDropDown from "@/lib/RegionDropDown.svelte";
 	import LanguageDropDown from "@/lib/LanguageDropDown.svelte";
 	import TaskScheduleModal from "./modals/TaskScheduleModal.svelte";
@@ -32,7 +31,6 @@
 	let radarrModalOpen = $state(false);
 	let radarrServerEditing: RadarrSettings | undefined = $state();
 	let radarrModalEditing = $state(false);
-	let twitchModalOpen = $state(false);
 	let taskScheduleModalOpen = $state(false);
 	let headerSSOModalOpen = $state(false);
 	// Disabled vars for disabling inputs until api request completes
@@ -395,20 +393,6 @@
 						</h5>
 					</div>
 
-					<Setting title="Twitch">
-						<SettingButton
-							title="Twitch"
-							desc="Twitch application credentials for enabling game support (via IGDB)."
-							icon={serverConfig.TWITCH &&
-							Object.keys(serverConfig.TWITCH).length > 0
-								? "arrow"
-								: "add"}
-							onClick={() => {
-								twitchModalOpen = true;
-							}}
-						/>
-					</Setting>
-
 					<Setting title="Sonarr">
 						{#if serverConfig.SONARR && serverConfig.SONARR?.length > 0}
 							{#each serverConfig.SONARR as server (server.name)}
@@ -470,19 +454,6 @@
 							}}
 						/>
 					</Setting>
-
-					{#if twitchModalOpen}
-						<TwitchModal
-							cfg={serverConfig.TWITCH}
-							onClose={() => {
-								// "temporary" solution to showing added servers
-								// and reloading data to revert modified but not saved changes.
-								getServerConfig();
-								getServerFeatures();
-								twitchModalOpen = false;
-							}}
-						/>
-					{/if}
 
 					{#if sonarrModalOpen && sonarrServerEditing}
 						<SonarrModal

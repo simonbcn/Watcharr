@@ -7,7 +7,6 @@ import (
 	"log/slog"
 	"os"
 	"path"
-	"time"
 	"uuid"
 
 	"github.com/sbondCo/Watcharr/config/cfgmodel"
@@ -241,30 +240,10 @@ func (c *ServerConfig) Write() error {
 	return os.WriteFile(path.Join(DataPath, "watcharr.json"), barej, 0755)
 }
 
+// Game support is disabled in this fork (see `Get`), so Twitch (IGDB)
+// credentials can't be saved.
 func (c *ServerConfig) SaveTwitchConfig(newt igdb.IGDB) error {
-	// If existing client id and secret are same.. just return here
-	if (c.TWITCH.ClientID != nil && newt.ClientID != nil && c.TWITCH.ClientSecret != nil && newt.ClientSecret != nil) &&
-		*c.TWITCH.ClientID == *newt.ClientID && *c.TWITCH.ClientSecret == *newt.ClientSecret {
-		slog.Info("SaveTwitchConfig: New ClientID and ClientSecret match old ClientID and ClientSecret.. ignoring request to update.")
-		return nil
-	}
-	// Update our config
-	c.TWITCH.ClientID = newt.ClientID
-	c.TWITCH.ClientSecret = newt.ClientSecret
-	c.TWITCH.AccessToken = ""
-	c.TWITCH.AccessTokenExpires = time.Time{}
-	// Try to init again
-	err := c.TWITCH.Init()
-	if err != nil {
-		slog.Error("SaveTwitchConfig failed to initialize TWITCH", "error", err)
-		return errors.New("initialization with credentials failed")
-	}
-	err = c.Write()
-	if err != nil {
-		slog.Error("SaveTwitchConfig failed to write config", "error", err)
-		return errors.New("failed to save config")
-	}
-	return nil
+	return errors.New("game support is disabled")
 }
 
 func (c *ServerConfig) TwitchEnabled() bool {
@@ -334,5 +313,8 @@ func Get() (*ServerConfig, error) {
 	if err != nil {
 		return nil, err
 	}
+	// Game support is disabled in this fork: Twitch (IGDB) credentials
+	// are never loaded, so `TwitchEnabled` is always false.
+	cfg.TWITCH = igdb.IGDB{}
 	return cfg, nil
 }
