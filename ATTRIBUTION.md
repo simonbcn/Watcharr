@@ -18,11 +18,3 @@ Look at our [package.json](./package.json) for the packages we directly use.
 Look at our [go.mod](./server/go.mod) for the packages we use.
 
 - [TMDB](https://developer.themoviedb.org) Movie/show data.
-- [IGDB](https://www.igdb.com/api) Game data.
-
-## README.md
-
-The tools I have used to create the projects README.
-
-- [deviceframes](https://deviceframes.com)
-  Created the devices mockup preview image with this tool (and GIMP).

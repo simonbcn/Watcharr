@@ -13,45 +13,37 @@
 	<div class="content">
 		<div class="inner">
 			<p>
-				An open source project that helps you keep the content you are watching
-				or playing organized and places you in control.
+				A personal fork of
+				<a href="https://github.com/sbondCo/Watcharr" target="_blank"
+					>Watcharr</a
+				>, kept to track watched movies and TV shows.
 			</p>
 			<div class="horizontal-icon-list">
 				<a
-					href="https://github.com/sbondCo/Watcharr"
+					href="https://github.com/simonbcn/Watcharr"
 					target="_blank"
-					title="Github"
+					title="Source code of this fork"
 				>
 					<Icon i="github" wh={60} />
 					Source<br />
 					Code
 				</a>
-				<a
-					href="https://watcharr.app/"
-					target="_blank"
-					title="Watcharr Website & Documentation"
-				>
-					<Icon i="website" wh={60} />
-					Website<br />
-					& Docs
-				</a>
 			</div>
-			<h5 class="norm">Watcharr uses the following media database:</h5>
+			<h5 class="norm">Movie and show data comes from:</h5>
 			<div class="horizontal-icon-list">
 				<a href="https://www.themoviedb.org/" target="_blank" title="TMDB">
 					<Icon i="tmdb" wh={60} />
 				</a>
 			</div>
+			<p class="notice">
+				This product uses the TMDB API but is not endorsed or certified by TMDB.
+			</p>
 			<h5 class="norm">
-				<!-- Linking to the file in `dev` branch would break every old version of
-				 Watcharr if the file were ever moved in the future. Using the current version
-				 as the branch should ensure this file is always accessible (but only as up to
-				 date as the current version) -->
 				<a
-					href="https://github.com/sbondCo/Watcharr/blob/v{__WATCHARR_VERSION__}/ATTRIBUTION.md"
+					href="https://github.com/simonbcn/Watcharr/blob/tmdb-lang/ATTRIBUTION.md"
 					target="_blank"
 				>
-					See our attribution file.
+					See the attribution file.
 				</a>
 			</h5>
 		</div>
@@ -61,6 +53,15 @@
 <style lang="scss">
 	p {
 		margin: 8px 0px;
+
+		> a {
+			text-decoration: underline;
+		}
+
+		&.notice {
+			font-size: 12px;
+			text-align: center;
+		}
 	}
 
 	h5.norm {

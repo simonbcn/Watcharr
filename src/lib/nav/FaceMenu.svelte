@@ -59,7 +59,7 @@
 		|
 		<a
 			class="menu-footer"
-			href="https://github.com/sbondCo/Watcharr/releases"
+			href="https://github.com/simonbcn/Watcharr"
 			target="_blank"
 		>
 			v{__WATCHARR_VERSION__}
