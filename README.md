@@ -1,15 +1,23 @@
 > [!NOTE]
-> **This is a fork of [sbondCo/Watcharr](https://github.com/sbondCo/Watcharr).** It adds one feature on top of v4.5.0: a **TMDB Language** server setting, so titles, overviews and posters are fetched from TMDB in the language you choose, with English as fallback for untranslated fields.
+> **This is a personal fork of [sbondCo/Watcharr](https://github.com/sbondCo/Watcharr), kept for my own use.** All I want from this project is a database of the movies and TV shows I have watched.
 >
-> **Credit:** the idea and the design come from [fjacques-2025](https://github.com/fjacques-2025), author of the upstream pull request [feat: configurable metadata language (TMDB_LANG) with English fallback](https://github.com/sbondCo/Watcharr/pull/1079). This fork reimplements that work on top of the upstream releases, after the TMDB code moved to `server/media/tmdb`.
+> **Why a fork.** The original project keeps adding features I have no interest in (games, books and so on). In my opinion they mostly make the codebase grow, while errors and gaps that were reported long ago stay open. The one that matters most to me is language support, requested in [#442](https://github.com/sbondCo/Watcharr/issues/442) back in 2024. Another is the Plex integration, which is still very basic.
+>
+> **What this fork is.** It is frozen on upstream v4.5.0 and does not follow new releases. When upstream publishes one, I look at what it adds or fixes and port only what I need. On top of v4.5.0 it has:
+>
+> - A **TMDB Language** server setting: titles, overviews and posters are fetched from TMDB in the language you choose, with English as fallback for untranslated fields.
+> - Posters load from TMDB when the locally cached copy is missing.
+> - The fix for searching your own list, backported from v4.6.0 without the rest of that release.
+>
+> **Credit:** the idea and the design of the language setting come from [fjacques-2025](https://github.com/fjacques-2025), author of the upstream pull request [feat: configurable metadata language (TMDB_LANG) with English fallback](https://github.com/sbondCo/Watcharr/pull/1079). This fork reimplements that work after the TMDB code moved to `server/media/tmdb`.
 >
 > Things to know:
 >
 > - Content already on your lists keeps its previous language until you open its page again.
 > - Search and discover results have no English fallback.
 > - No Docker image is published for this fork. Build and run it from source with [docker-compose.tmdb-lang.yml](./docker-compose.tmdb-lang.yml): `docker compose -f docker-compose.tmdb-lang.yml up -d --build`.
-> - The upstream `docker-compose.yml` mentioned further down pulls the official image, which does **not** include this feature.
-> - Not affiliated with the Watcharr project. For the official version, use the upstream repository.
+> - The upstream `docker-compose.yml` mentioned further down pulls the official image, which does **not** include these changes.
+> - Not affiliated with the Watcharr project, and no support is offered. For the official version, use the upstream repository.
 
 <h1 align="center">Watcharr</h1>
 <p align="center"><img src="./static/logo-col.png" alt="logo" width="250" /></p>
