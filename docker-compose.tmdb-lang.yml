@@ -1,8 +1,7 @@
 # Compose file for this fork (configurable TMDB metadata language).
 #
 # Builds the image from the source in this repository, since no image is
-# published for the fork. The upstream `docker-compose.yml` pulls the
-# official image instead, which does not include the TMDB Language setting.
+# published for the fork.
 #
 #   docker compose -f docker-compose.tmdb-lang.yml up -d --build
 services:

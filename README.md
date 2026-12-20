@@ -23,7 +23,7 @@ Switched off or hidden:
 - Game support, the Sonarr/Radarr integration and trusted header authentication: their settings are gone from the server settings page and their configuration is never loaded.
 - The multi-user parts of the interface (user management, sharing and following lists, user search, privacy settings). Signing up is always off; the first user is still created by the setup flow.
 
-The pages and components of the interface that nothing reaches any more have been deleted. The server code behind what is switched off is left in place.
+The pages and components of the interface that nothing reaches any more have been deleted, and so have the upstream documentation site, changelog, GitHub workflows and compose files. The server code behind what is switched off is left in place.
 
 ## Credit
 
@@ -38,8 +38,6 @@ No Docker image is published for this fork. Build and run it from source with [d
 ```bash
 docker compose -f docker-compose.tmdb-lang.yml up -d --build
 ```
-
-The `docker-compose.yml` file in this repository comes from upstream and pulls the official image, which does **not** include these changes.
 
 ## Things to know
 
