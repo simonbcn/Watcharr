@@ -106,7 +106,9 @@ func (s *Service) GetWatchedPage(
 	watched := new([]entity.Watched)
 	res := s.db.
 		Model(&entity.Watched{}).
-		Where(&entity.Watched{UserID: userId})
+		Where(&entity.Watched{UserID: userId}).
+		Scopes(watchedRefineFilterTag(wr.Tag)).
+		Count(&pRes.MaximumResults)
 
 	if extraProps != nil {
 		// Process `WatchedIds` extra prop.
@@ -122,8 +124,6 @@ func (s *Service) GetWatchedPage(
 	}
 
 	res = res.
-		Scopes(watchedRefineFilterTag(wr.Tag)).
-		Count(&pRes.MaximumResults).
 		Joins("Content").
 		Joins("Game").
 		Preload("Game.Poster").
