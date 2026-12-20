@@ -56,7 +56,7 @@
 		>
 			about
 		</button>
-		|
+		<br />
 		<a
 			class="menu-footer"
 			href="https://github.com/simonbcn/Watcharr"
