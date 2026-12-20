@@ -12,6 +12,8 @@ The original project keeps adding features I have no interest in (games, books a
 
 It is frozen on upstream v4.5.0 and does not follow new releases. When upstream publishes one, I look at what it adds or fixes and port only what I need.
 
+Versions look like `4.5.0-fork.4.6.0`: the first number is the upstream release the code is based on, and the one after `fork` is the last upstream release reviewed, with its relevant fixes ported. A trailing counter (`4.5.0-fork.4.6.0.2`) marks further changes of my own made before upstream publishes again.
+
 Added on top of v4.5.0:
 
 - A **TMDB Language** server setting: titles, overviews and posters are fetched from TMDB in the language you choose, with English as fallback for untranslated fields.
