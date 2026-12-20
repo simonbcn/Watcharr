@@ -352,12 +352,6 @@ func main() {
 			},
 			DefDur: 60 * time.Second,
 		},
-		"Refresh Arr Queues": {
-			F: func() {
-				arr.RefreshArrQueues(cfg)
-			},
-			DefDur: 60 * time.Second,
-		},
 		"Cleanup Images": {
 			F: func() {
 				image.CleanupImages(db)

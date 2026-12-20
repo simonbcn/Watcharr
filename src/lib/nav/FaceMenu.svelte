@@ -39,10 +39,6 @@
 		goto(resolve("/server"));
 	}
 
-	function requestManagement() {
-		goto(resolve("/arr_requests"));
-	}
-
 	function closeAbout() {
 		aboutModalOpen = false;
 	}
@@ -56,12 +52,6 @@
 	<button class="plain" onclick={() => settings()}>Settings</button>
 	{#if user && userHasPermission(user.permissions, UserPermission.PERM_ADMIN)}
 		<button class="plain" onclick={() => serverSettings()}>Server</button>
-		{#if store.serverFeatures?.sonarr || store.serverFeatures?.radarr}
-			<!-- At least one (sonarr/radarr) should be enabled for requests menu item to display. -->
-			<button class="plain" onclick={() => requestManagement()}>
-				Requests
-			</button>
-		{/if}
 	{/if}
 	<button class="plain logout" onclick={() => logout()}>Logout</button>
 	{#if proxyUserLogoutShown}
