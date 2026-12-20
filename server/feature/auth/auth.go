@@ -92,11 +92,9 @@ func NewService(db *gorm.DB, cfg *config.ServerConfig, plexProvider PlexProvider
 	}
 }
 
+// Callers must check `SIGNUP_ENABLED` themselves where it applies: the
+// setup flow registers the first user through here even with signup off.
 func (s *Service) Register(ur *UserRegisterRequest, initialPerm int) (AuthResponse, error) {
-	if !s.cfg.SIGNUP_ENABLED {
-		slog.Warn("Register: Register called, but signing up is disabled.")
-		return AuthResponse{}, errors.New("registering is disabled")
-	}
 	var user entity.User = entity.User{Username: ur.Username, Password: ur.Password}
 	slog.Info("Register: A user is registering", "username", user.Username)
 	hash, err := s.hashPassword(user.Password, entity.GetPassArgonParams())

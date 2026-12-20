@@ -9,6 +9,7 @@
 > - Posters load from TMDB when the locally cached copy is missing.
 > - The fix for searching your own list, backported from v4.6.0 without the rest of that release.
 > - Game support and the Sonarr/Radarr integration are switched off: their settings are gone from the server settings page and their configuration is never loaded.
+> - The multi-user parts are hidden from the interface (user management, sharing and following lists, user search, privacy settings), and signing up is always off. The first user is still created by the setup flow.
 >
 > **Credit:** the idea and the design of the language setting come from [fjacques-2025](https://github.com/fjacques-2025), author of the upstream pull request [feat: configurable metadata language (TMDB_LANG) with English fallback](https://github.com/sbondCo/Watcharr/pull/1079). This fork reimplements that work after the TMDB code moved to `server/media/tmdb`.
 >

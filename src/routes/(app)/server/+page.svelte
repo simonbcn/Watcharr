@@ -10,7 +10,6 @@
 	import Stats from "@/lib/stats/Stats.svelte";
 	import Error from "@/lib/Error.svelte";
 	import Stat from "@/lib/stats/Stat.svelte";
-	import RegionDropDown from "@/lib/RegionDropDown.svelte";
 	import LanguageDropDown from "@/lib/LanguageDropDown.svelte";
 	import TaskScheduleModal from "./modals/TaskScheduleModal.svelte";
 	import TrustedHeaderAuthModal from "./modals/TrustedHeaderAuthModal.svelte";
@@ -21,14 +20,12 @@
 	let taskScheduleModalOpen = $state(false);
 	let headerSSOModalOpen = $state(false);
 	// Disabled vars for disabling inputs until api request completes
-	let signupDisabled = $state(false);
 	let debugDisabled = $state(false);
 	let jfDisabled = $state(false);
 	let jfWebhookEnabledDisabled = $state(false);
 	let tmdbkDisabled = $state(false);
 	let tmdbLangDisabled = $state(false);
 	let plexHostDisabled = $state(false);
-	let countryDisabled = $state(false);
 	let useEmbyDisabled = $state(false);
 
 	let jellyfinWebhookEndpoint: string | undefined = $derived.by(() => {
@@ -111,13 +108,6 @@
 				{#await getServerStats()}
 					<Spinner />
 				{:then stats}
-					<Stat
-						name="Users"
-						value={stats.users}
-						href={resolve("/manage_users")}
-						large
-					/>
-					<Stat name="Private Users" value={stats.privateUsers} large />
 					<Stat name="Watched Movies" value={stats.watchedMovies} large />
 					<Stat name="Watched Shows" value={stats.watchedShows} large />
 					<Stat name="Watched Seasons" value={stats.watchedSeasons} large />
@@ -146,21 +136,6 @@
 			{:then}
 				<h3>General</h3>
 				{#if serverConfig}
-					<Setting
-						title="Default Country"
-						desc="Default country for new users. This can be changed per user and won't affect existing users."
-					>
-						<RegionDropDown
-							selectedCountry={serverConfig.DEFAULT_COUNTRY}
-							disabled={countryDisabled}
-							onChange={(c) => {
-								countryDisabled = true;
-								updateServerConfig("DEFAULT_COUNTRY", c, () => {
-									countryDisabled = false;
-								});
-							}}
-						/>
-					</Setting>
 					<Setting
 						title="{jellyfinOrEmby} Host"
 						desc="Point to your {jellyfinOrEmby} server to enable related features. Don't change server after
@@ -299,23 +274,6 @@
 								tmdbLangDisabled = true;
 								updateServerConfig("TMDB_LANG", l, () => {
 									tmdbLangDisabled = false;
-								});
-							}}
-						/>
-					</Setting>
-					<Setting
-						title="Signup"
-						desc="Allow signing up with Watcharr credentials."
-						row
-					>
-						<Checkbox
-							name="SIGNUP_ENABLED"
-							disabled={signupDisabled}
-							value={serverConfig.SIGNUP_ENABLED}
-							toggled={(on) => {
-								signupDisabled = true;
-								updateServerConfig("SIGNUP_ENABLED", on, () => {
-									signupDisabled = false;
 								});
 							}}
 						/>

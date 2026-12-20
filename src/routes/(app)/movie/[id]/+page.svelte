@@ -18,7 +18,6 @@
 	import SimilarContent from "@/lib/content/SimilarContent.svelte";
 	import RequestMovie from "@/lib/request/RequestMovie.svelte";
 	import Error from "@/lib/Error.svelte";
-	import FollowedThoughts from "@/lib/content/FollowedThoughts.svelte";
 	import ArrRequestButton from "@/lib/request/ArrRequestButton.svelte";
 	import tooltip from "@/lib/actions/tooltip.js";
 	import AddToTagButton from "@/lib/tag/AddToTagButton.svelte";
@@ -247,10 +246,6 @@
 		{/if}
 
 		<div class="page">
-			{#if data.movieId}
-				<FollowedThoughts mediaType="movie" mediaId={data.movieId} />
-			{/if}
-
 			{#await getMovieCredits()}
 				<Spinner />
 			{:then credits}

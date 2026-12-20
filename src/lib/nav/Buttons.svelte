@@ -7,12 +7,9 @@
 	import TagMenu from "../tag/TagMenu.svelte";
 	import DetailedMenu from "./DetailedMenu.svelte";
 	import FaceMenu from "./FaceMenu.svelte";
-	import FollowingMenu from "./FollowingMenu.svelte";
 
 	let faceMenuShown = $state(false);
 	let faceMenuBtn: HTMLButtonElement | undefined = $state();
-	let followingMenuShown = $state(false);
-	let followingMenuBtn: HTMLButtonElement | undefined = $state();
 	let detailedMenuShown = $state(false);
 	let detailedMenuBtn: HTMLButtonElement | undefined = $state();
 	let tagMenuShown = $state(false);
@@ -77,34 +74,6 @@
 		>
 			<Icon i="compass" wh={26} />
 		</button>
-	</div>
-
-	<!-- FOLLOWING -->
-	<div
-		{@attach followingMenuShown &&
-			dismissable(() => (followingMenuShown = false))}
-	>
-		<button
-			class="plain other following"
-			onclick={() => {
-				followingMenuShown = !followingMenuShown;
-			}}
-			use:tooltip={{
-				text: "Following",
-				pos: "bot",
-				condition: !followingMenuShown,
-			}}
-			bind:this={followingMenuBtn}
-		>
-			<Icon i="people" wh={26} />
-		</button>
-		{#if followingMenuShown}
-			<FollowingMenu
-				close={() => (followingMenuShown = false)}
-				trackEl={followingMenuBtn}
-				offsetPosForScroll={false}
-			/>
-		{/if}
 	</div>
 
 	<!-- FACE -->

@@ -320,5 +320,8 @@ func Get() (*ServerConfig, error) {
 	// content stays disabled.
 	cfg.SONARR = nil
 	cfg.RADARR = nil
+	// Single user fork: signing up with Watcharr credentials is always
+	// off (the first user is still created by the setup flow).
+	cfg.SIGNUP_ENABLED = false
 	return cfg, nil
 }

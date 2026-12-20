@@ -127,6 +127,11 @@ func (r *Router) LoginProxy(c *gin.Context) {
 
 // Register
 func (r *Router) Register(c *gin.Context) {
+	if !r.br.Cfg.SIGNUP_ENABLED {
+		slog.Warn("Register: Register called, but signing up is disabled.")
+		c.JSON(http.StatusForbidden, router.ErrorResponse{Error: "registering is disabled"})
+		return
+	}
 	var user UserRegisterRequest
 	if c.ShouldBindJSON(&user) == nil {
 		response, err := r.service.Register(&user, entity.PERM_NONE)

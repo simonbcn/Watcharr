@@ -12,11 +12,9 @@
 		SearchType,
 		type Media,
 		type PaginationResponse,
-		type PublicUser,
 		type SearchRequest,
 		type SearchResponseMeta,
 	} from "@/types";
-	import UsersList from "@/lib/UsersList.svelte";
 	import { onDestroy, onMount } from "svelte";
 	import Error from "@/lib/Error.svelte";
 	import infScroll from "@/lib/util/infScroll.js";
@@ -100,12 +98,6 @@
 		goto(resolve(`/search?${curLocation.searchParams.toString()}`));
 	}
 
-	async function searchUsers(query: string) {
-		return await req.get<PublicUser[]>(`/user/search`, {
-			params: { q: query },
-		});
-	}
-
 	onMount(() => {
 		if (!store.searchQuery && data?.query) {
 			store.searchQuery = decodeURIComponent(data?.query);
@@ -168,14 +160,6 @@
 		{#if data?.query}
 			<!-- Uses data?.query instead of store.searchQuery,
 			 	so that the debounce of search is respected. -->
-			{#await searchUsers(data?.query) then results}
-				{#if results?.length > 0}
-					<UsersList users={results} />
-				{/if}
-			{:catch err}
-				<Error pretty="Failed to load users!" error={err} />
-			{/await}
-
 			<PageTitle title="Results">
 				<MediaTypeFilter
 					active={searchType}

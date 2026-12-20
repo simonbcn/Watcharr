@@ -24,7 +24,6 @@
 		WatchedStatus,
 	} from "@/types";
 	import RequestShow from "@/lib/request/RequestShow.svelte";
-	import FollowedThoughts from "@/lib/content/FollowedThoughts.svelte";
 	import ArrRequestButton from "@/lib/request/ArrRequestButton.svelte";
 	import tooltip from "@/lib/actions/tooltip.js";
 	import AddToTagButton from "@/lib/tag/AddToTagButton.svelte";
@@ -279,10 +278,6 @@
 		{/if}
 
 		<div class="page">
-			{#if data.tvId}
-				<FollowedThoughts mediaType="tv" mediaId={data.tvId} />
-			{/if}
-
 			{#await getTvCredits()}
 				<Spinner />
 			{:then credits}
