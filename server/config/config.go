@@ -316,5 +316,9 @@ func Get() (*ServerConfig, error) {
 	// Game support is disabled in this fork: Twitch (IGDB) credentials
 	// are never loaded, so `TwitchEnabled` is always false.
 	cfg.TWITCH = igdb.IGDB{}
+	// Same for Sonarr/Radarr: servers are never loaded, so requesting
+	// content stays disabled.
+	cfg.SONARR = nil
+	cfg.RADARR = nil
 	return cfg, nil
 }

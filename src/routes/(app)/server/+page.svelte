@@ -2,18 +2,11 @@
 	import Checkbox from "@/lib/Checkbox.svelte";
 	import Spinner from "@/lib/Spinner.svelte";
 	import { notify } from "@/lib/util/notify";
-	import type {
-		Content,
-		RadarrSettings,
-		ServerConfig,
-		SonarrSettings,
-	} from "@/types";
-	import SonarrModal from "./modals/SonarrModal.svelte";
+	import type { Content, ServerConfig } from "@/types";
 	import SettingsList from "@/lib/settings/SettingsList.svelte";
 	import Setting from "@/lib/settings/Setting.svelte";
 	import SettingButton from "@/lib/settings/SettingButton.svelte";
-	import RadarrModal from "./modals/RadarrModal.svelte";
-	import { getServerFeatures, req } from "@/lib/util/api";
+	import { req } from "@/lib/util/api";
 	import Stats from "@/lib/stats/Stats.svelte";
 	import Error from "@/lib/Error.svelte";
 	import Stat from "@/lib/stats/Stat.svelte";
@@ -25,12 +18,6 @@
 
 	let serverConfig: ServerConfig | undefined = $state();
 	let jellyfinOrEmby = $derived(serverConfig?.USE_EMBY ? "Emby" : "Jellyfin");
-	let sonarrModalOpen = $state(false);
-	let sonarrServerEditing: SonarrSettings | undefined = $state();
-	let sonarrModalEditing = $state(false);
-	let radarrModalOpen = $state(false);
-	let radarrServerEditing: RadarrSettings | undefined = $state();
-	let radarrModalEditing = $state(false);
 	let taskScheduleModalOpen = $state(false);
 	let headerSSOModalOpen = $state(false);
 	// Disabled vars for disabling inputs until api request completes
@@ -377,112 +364,6 @@
 					{#if headerSSOModalOpen}
 						<TrustedHeaderAuthModal onClose={() => (headerSSOModalOpen = false)}
 						></TrustedHeaderAuthModal>
-					{/if}
-					<div>
-						<h3>Services</h3>
-						<h5 class="norm">
-							These integrations are not in their final stages. Consider them a
-							preview/beta, if you have any issues,
-							<a
-								style="text-decoration: underline;"
-								href="https://github.com/sbondCo/Watcharr/issues/new/choose"
-								target="_blank"
-							>
-								please report them.
-							</a>
-						</h5>
-					</div>
-
-					<Setting title="Sonarr">
-						{#if serverConfig.SONARR && serverConfig.SONARR?.length > 0}
-							{#each serverConfig.SONARR as server (server.name)}
-								<SettingButton
-									title={server.name}
-									desc={`Configure server at ${server.host}`}
-									onClick={() => {
-										sonarrServerEditing = server;
-										sonarrModalEditing = true;
-										sonarrModalOpen = true;
-									}}
-								/>
-							{/each}
-						{/if}
-						<SettingButton
-							title="Sonarr"
-							desc="Add a Sonarr server."
-							icon="add"
-							onClick={() => {
-								let name = "Sonarr";
-								if (serverConfig?.SONARR && serverConfig.SONARR.length > 0) {
-									// if this still exists ya on yur own
-									name = `Sonarr${serverConfig!.SONARR.length + 1}`;
-								}
-								sonarrServerEditing = { name };
-								sonarrModalEditing = false;
-								sonarrModalOpen = true;
-							}}
-						/>
-					</Setting>
-
-					<Setting title="Radarr">
-						{#if serverConfig.RADARR && serverConfig.RADARR?.length > 0}
-							{#each serverConfig.RADARR as server (server.name)}
-								<SettingButton
-									title={server.name}
-									desc={`Configure server at ${server.host}`}
-									onClick={() => {
-										radarrServerEditing = server;
-										radarrModalEditing = true;
-										radarrModalOpen = true;
-									}}
-								/>
-							{/each}
-						{/if}
-						<SettingButton
-							title="Radarr"
-							desc="Add a Radarr server."
-							icon="add"
-							onClick={() => {
-								let name = "Radarr";
-								if (serverConfig?.RADARR && serverConfig.RADARR.length > 0) {
-									// if this still exists ya on yur own
-									name = `Radarr${serverConfig!.RADARR.length + 1}`;
-								}
-								radarrServerEditing = { name };
-								radarrModalEditing = false;
-								radarrModalOpen = true;
-							}}
-						/>
-					</Setting>
-
-					{#if sonarrModalOpen && sonarrServerEditing}
-						<SonarrModal
-							servarr={sonarrServerEditing}
-							isEditing={sonarrModalEditing}
-							onClose={() => {
-								// "temporary" solution to showing added servers
-								// and reloading data to revert modified but not saved changes.
-								getServerConfig();
-								getServerFeatures();
-								sonarrModalOpen = false;
-								sonarrServerEditing = undefined;
-							}}
-						/>
-					{/if}
-
-					{#if radarrModalOpen && radarrServerEditing}
-						<RadarrModal
-							servarr={radarrServerEditing}
-							isEditing={radarrModalEditing}
-							onClose={() => {
-								// "temporary" solution to showing added servers
-								// and reloading data to revert modified but not saved changes.
-								getServerConfig();
-								getServerFeatures();
-								radarrModalOpen = false;
-								radarrServerEditing = undefined;
-							}}
-						/>
 					{/if}
 				{/if}
 			{:catch err}

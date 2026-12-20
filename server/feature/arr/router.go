@@ -50,8 +50,7 @@ func (r *Router) AddRoutes() {
 		s.POST("/test", authmiddleware.AdminRequired(), r.TestSonarr)
 		// Used to get config for specific server (quality profile, root folder, etc)
 		s.GET("/config/:name", authmiddleware.PermRequired(entity.PERM_REQUEST_CONTENT), r.GetSonarrServer)
-		// Add sonarr server into config
-		s.POST("/add", authmiddleware.AdminRequired(), r.AddSonarr)
+		// Adding servers is disabled in this fork (see `config.Get`).
 		// Edit sonarr servers config
 		s.POST("/edit", authmiddleware.AdminRequired(), r.UpdateSonarrServer)
 		// Remove sonarr server
@@ -80,7 +79,7 @@ func (r *Router) AddRoutes() {
 		s.POST("/test", authmiddleware.AdminRequired(), r.TestRadarr)
 		// Get config for specific server
 		s.GET("/config/:name", authmiddleware.PermRequired(entity.PERM_REQUEST_CONTENT), r.GetRadarrServer)
-		s.POST("/add", authmiddleware.AdminRequired(), r.AddRadarr)
+		// Adding servers is disabled in this fork (see `config.Get`).
 		s.POST("/edit", authmiddleware.AdminRequired(), r.UpdateRadarrServer)
 		s.POST("/rm/:name", authmiddleware.AdminRequired(), r.UpdateRemoveRadarrServer)
 		s.GET("", authmiddleware.PermRequired(entity.PERM_REQUEST_CONTENT), r.GetRadarrsSafe)
