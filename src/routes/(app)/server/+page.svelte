@@ -333,10 +333,6 @@
 				text-overflow: ellipsis;
 			}
 
-			& > div:not(:first-of-type) {
-				margin-top: 30px;
-			}
-
 			@media screen and (max-width: 440px) {
 				width: 100%;
 				min-width: unset;

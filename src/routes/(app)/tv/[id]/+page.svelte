@@ -23,8 +23,6 @@
 		TMDBContentCreditsCrew,
 		WatchedStatus,
 	} from "@/types";
-	import RequestShow from "@/lib/request/RequestShow.svelte";
-	import ArrRequestButton from "@/lib/request/ArrRequestButton.svelte";
 	import tooltip from "@/lib/actions/tooltip.js";
 	import AddToTagButton from "@/lib/tag/AddToTagButton.svelte";
 	import PageBackdrop from "@/lib/generic/PageBackdrop.svelte";
@@ -42,9 +40,7 @@
 
 	let { data } = $props();
 
-	let requestModalShown = $state(false);
 	let jellyfinUrl: string | undefined = $state();
-	let arrRequestButtonComp: ArrRequestButton | undefined = $state();
 	let show: Media | undefined = $state();
 	let pageError: unknown | undefined = $state();
 	let countAsPlayModalSignal: Signal<boolean> | undefined = $state();
@@ -199,15 +195,6 @@
 									{/if}
 								</a>
 							{/if}
-							{#if store.serverFeatures?.sonarr && data.tvId}
-								<ArrRequestButton
-									type="tv"
-									tmdbId={data.tvId}
-									openRequestModal={() =>
-										(requestModalShown = !requestModalShown)}
-									bind:this={arrRequestButtonComp}
-								/>
-							{/if}
 							{#if show.watched}
 								<div class="other-side">
 									<AddToTagButton watchedItem={show.watched} />
@@ -263,18 +250,6 @@
 
 		{#if countAsPlayModalSignal}
 			<CountAsPlayModal onDecision={countAsPlayModalSignal} />
-		{/if}
-
-		{#if requestModalShown}
-			<RequestShow
-				content={show}
-				onClose={(reqResp) => {
-					requestModalShown = false;
-					if (reqResp) {
-						arrRequestButtonComp?.setExistingRequest(reqResp);
-					}
-				}}
-			/>
 		{/if}
 
 		<div class="page">

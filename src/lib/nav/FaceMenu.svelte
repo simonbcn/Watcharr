@@ -2,8 +2,7 @@
 	import { store } from "@/store.svelte";
 	import Menu, { type MenuConfig } from "../Menu.svelte";
 	import { userHasPermission } from "../util/helpers";
-	import { UserPermission, UserType } from "@/types";
-	import ProxyUserLogoutModal from "../logout/ProxyUserLogoutModal.svelte";
+	import { UserPermission } from "@/types";
 	import { goto } from "$app/navigation";
 	import { clearWatcharrData } from "../logout";
 	import AboutModal from "./AboutModal.svelte";
@@ -14,15 +13,9 @@
 	let { trackEl, offsetPosForScroll }: Props = $props();
 
 	let user = $derived(store.userInfo);
-	let proxyUserLogoutShown = $state(false);
 	let aboutModalOpen = $state(false);
 
 	function logout() {
-		if (user?.type === UserType.Proxy) {
-			// Proxy users logout flow is different.
-			proxyUserLogoutShown = true;
-			return;
-		}
 		clearWatcharrData();
 		goto(resolve("/login"));
 	}
@@ -54,9 +47,6 @@
 		<button class="plain" onclick={() => serverSettings()}>Server</button>
 	{/if}
 	<button class="plain logout" onclick={() => logout()}>Logout</button>
-	{#if proxyUserLogoutShown}
-		<ProxyUserLogoutModal onClose={() => (proxyUserLogoutShown = false)} />
-	{/if}
 	<span class="menu-note">
 		<button
 			class="menu-footer"

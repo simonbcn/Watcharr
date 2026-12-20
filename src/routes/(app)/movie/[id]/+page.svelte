@@ -16,9 +16,7 @@
 	import ProvidersList from "@/lib/content/ProvidersList.svelte";
 	import Icon from "@/lib/Icon.svelte";
 	import SimilarContent from "@/lib/content/SimilarContent.svelte";
-	import RequestMovie from "@/lib/request/RequestMovie.svelte";
 	import Error from "@/lib/Error.svelte";
-	import ArrRequestButton from "@/lib/request/ArrRequestButton.svelte";
 	import tooltip from "@/lib/actions/tooltip.js";
 	import AddToTagButton from "@/lib/tag/AddToTagButton.svelte";
 	import PageBackdrop from "@/lib/generic/PageBackdrop.svelte";
@@ -33,9 +31,7 @@
 
 	let { data } = $props();
 
-	let requestModalShown = $state(false);
 	let jellyfinUrl: string | undefined = $state();
-	let arrRequestButtonComp: ArrRequestButton | undefined = $state();
 	let movie: Media | undefined = $state();
 	let pageError: unknown | undefined = $state();
 
@@ -171,15 +167,6 @@
 									{/if}
 								</a>
 							{/if}
-							{#if store.serverFeatures?.radarr && data.movieId}
-								<ArrRequestButton
-									type="movie"
-									tmdbId={data.movieId}
-									openRequestModal={() =>
-										(requestModalShown = !requestModalShown)}
-									bind:this={arrRequestButtonComp}
-								/>
-							{/if}
 							{#if movie.watched}
 								<div class="other-side">
 									<AddToTagButton watchedItem={movie.watched} />
@@ -232,18 +219,6 @@
 				}}
 			/>
 		</div>
-
-		{#if requestModalShown}
-			<RequestMovie
-				content={movie}
-				onClose={(reqResp) => {
-					requestModalShown = false;
-					if (reqResp) {
-						arrRequestButtonComp?.setExistingRequest(reqResp);
-					}
-				}}
-			/>
-		{/if}
 
 		<div class="page">
 			{#await getMovieCredits()}

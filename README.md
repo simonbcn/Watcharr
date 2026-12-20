@@ -23,7 +23,7 @@ Switched off or hidden:
 - Game support, the Sonarr/Radarr integration and trusted header authentication: their settings are gone from the server settings page and their configuration is never loaded.
 - The multi-user parts of the interface (user management, sharing and following lists, user search, privacy settings). Signing up is always off; the first user is still created by the setup flow.
 
-The code behind what is switched off is left in place.
+The pages and components of the interface that nothing reaches any more have been deleted. The server code behind what is switched off is left in place.
 
 ## Credit
 

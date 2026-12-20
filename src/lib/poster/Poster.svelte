@@ -146,8 +146,9 @@
 			return `https://images.igdb.com/igdb/image/upload/t_cover_big/${media.extPosterPath}.jpg`;
 		}
 	});
-	const link = $derived<`${`/${SupportedMedia}/${string}`}` | undefined>(
-		meta?.id ? `/${meta.type}/${meta.id}` : undefined,
+	// Games have no page in this fork, so they get no link.
+	const link = $derived<`/movie/${string}` | `/tv/${string}` | undefined>(
+		meta?.id && meta.type !== "game" ? `/${meta.type}/${meta.id}` : undefined,
 	);
 	const year = $derived(
 		media.releaseDate ? new Date(media.releaseDate).getFullYear() : undefined,
