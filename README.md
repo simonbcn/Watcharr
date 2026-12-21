@@ -18,6 +18,8 @@ Added on top of v4.5.0:
 
 - A **TMDB Language** server setting: titles, overviews and posters are fetched from TMDB in the language you choose, with English as fallback for untranslated fields.
 - Posters load from TMDB when the locally cached copy is missing.
+- Plex sync works season by season: every fully watched season is imported, even when the rest of the show is not watched yet, and a season that is still airing is not marked as finished early.
+- Marking a season or an episode counts as a change to the show for the "Last Changed" sort.
 - The fix for searching your own list, backported from v4.6.0 without the rest of that release.
 
 Switched off or hidden:
