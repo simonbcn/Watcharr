@@ -282,6 +282,7 @@ func main() {
 		watchedService,
 		watchedSeasonService,
 		watchedEpisodeService,
+		tmdbService,
 	)
 	featureService := feature.NewService(cfg)
 	profileService := profile.NewService(db)
