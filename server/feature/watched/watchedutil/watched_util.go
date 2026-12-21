@@ -1,10 +1,35 @@
 package watchedutil
 
 import (
+	"log/slog"
 	"strconv"
+	"time"
 
 	"github.com/sbondCo/Watcharr/database/entity"
+	"gorm.io/gorm"
 )
+
+// Move a watched entry's UpdatedAt ("Last Changed" sort) forward to `at`,
+// for changes that don't write to the watched row itself (season/episode
+// added or edited). Pass a zero `at` to use the current time; imports pass
+// the date the thing was actually watched.
+// Never moves the date backwards. Failures are only logged, since this is
+// never important enough to fail the change that triggered it.
+func TouchWatched(db *gorm.DB, userID uint, watchedID uint, at time.Time) {
+	if at.IsZero() {
+		at = time.Now()
+	}
+	at = at.UTC()
+	err := db.
+		Model(&entity.Watched{}).
+		Where("id = ? AND user_id = ? AND updated_at < ?", watchedID, userID, at).
+		UpdateColumn("updated_at", at).
+		Error
+	if err != nil {
+		slog.Error("TouchWatched: Failed to update updated_at.",
+			"watched_id", watchedID, "error", err)
+	}
+}
 
 // Get biggest season watching or biggest season watched.
 func GetLatestWatchedInTv(

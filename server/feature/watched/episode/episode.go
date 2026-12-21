@@ -9,6 +9,7 @@ import (
 	"github.com/sbondCo/Watcharr/activity"
 	"github.com/sbondCo/Watcharr/database/entity"
 	"github.com/sbondCo/Watcharr/domain"
+	"github.com/sbondCo/Watcharr/feature/watched/watchedutil"
 	"github.com/sbondCo/Watcharr/media/tmdb"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
@@ -204,6 +205,9 @@ func (s *Service) SetWatchedEpisode(
 		slog.Debug("SetWatchedEpisode: Save query failed.", "error", err)
 		return domain.WatchedEpisodeSetResponse{}, errors.New("failed to save")
 	}
+
+	// Episode changes count as a change to the show ("Last Changed" sort).
+	watchedutil.TouchWatched(s.db, userId, ar.WatchedID, ar.AddActivityDate)
 
 	addedActivities := activityMC.CreateAll()
 

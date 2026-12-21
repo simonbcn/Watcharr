@@ -785,7 +785,9 @@ func (s *Service) UpdateWatchedLastViewedSeason(
 	res := s.db.
 		Model(&entity.Watched{}).
 		Where("id = ? AND user_id = ?", id, userId).
-		Update("last_viewed_season", seasonNum)
+		// UpdateColumn: just viewing a season must not bump updated_at,
+		// which is what the "Last Changed" sort uses.
+		UpdateColumn("last_viewed_season", seasonNum)
 	if res.Error != nil {
 		slog.Error("updateWatchedLastViewedSeason: Failed when updating.",
 			"error", res.Error)
